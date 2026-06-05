@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To Do List Life Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body>
+  <!-- Error Toast -->
+  <div id="error-toast" class="error-toast" role="alert" aria-live="assertive"></div>
+
+  <div class="dashboard">
+
+    <!-- ===== GREETING SECTION ===== -->
+    <section class="card section-greeting" id="section-greeting" aria-label="Salam Personal">
+      <div class="greeting-top">
+        <div class="greeting-datetime">
+          <div id="greeting-time" class="greeting-time" aria-label="Waktu saat ini">00:00:00</div>
+          <div id="greeting-date" class="greeting-date" aria-label="Tanggal saat ini">01/01/2024</div>
+        </div>
+        <div class="theme-toggle-wrapper">
+          <button id="btn-theme-toggle" class="btn btn-secondary" aria-label="Toggle dark mode">
+            🌙 Dark
+          </button>
+        </div>
+      </div>
+
+      <div class="greeting-message">
+        <h1 id="greeting-text" class="greeting-text">Selamat Pagi, <span id="greeting-name">Nama Kamu</span>!</h1>
+      </div>
+
+      <div class="greeting-name-form">
+        <label for="input-username" class="label">Nama kamu:</label>
+        <div class="input-group">
+          <input
+            type="text"
+            id="input-username"
+            class="input"
+            placeholder="Masukkan namamu..."
+            maxlength="50"
+            aria-label="Input nama pengguna"
+          />
+          <button id="btn-save-name" class="btn btn-primary" aria-label="Simpan nama">Simpan</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TIMER SECTION ===== -->
+    <section class="card section-timer" id="section-timer" aria-label="Timer Fokus">
+      <h2 class="section-title">⏱ Timer Fokus</h2>
+
+      <div id="timer-display" class="timer-display" aria-label="Tampilan timer" aria-live="polite">25:00</div>
+      <div id="timer-notification" class="timer-notification hidden" role="status" aria-live="assertive">
+        🎉 Sesi fokus 25 menit selesai!
+      </div>
+
+      <div class="timer-controls">
+        <button id="btn-timer-start" class="btn btn-success" aria-label="Mulai timer">Start</button>
+        <button id="btn-timer-stop" class="btn btn-warning" disabled aria-label="Hentikan timer">Stop</button>
+        <button id="btn-timer-reset" class="btn btn-secondary" aria-label="Reset timer">Reset</button>
+      </div>
+    </section>
+
+    <!-- ===== TODO LIST SECTION ===== -->
+    <section class="card section-todo" id="section-todo" aria-label="Daftar Tugas">
+      <h2 class="section-title">✅ Daftar Tugas</h2>
+
+      <div class="todo-input-area">
+        <div class="input-group">
+          <input
+            type="text"
+            id="input-todo"
+            class="input"
+            placeholder="Tambahkan tugas baru..."
+            aria-label="Input tugas baru"
+          />
+          <button id="btn-add-todo" class="btn btn-primary" aria-label="Tambah tugas">Tambah</button>
+        </div>
+        <div id="todo-validation-msg" class="validation-msg" role="alert" aria-live="polite"></div>
+      </div>
+
+      <div class="todo-sort-area">
+        <label for="select-sort" class="label">Urutkan:</label>
+        <select id="select-sort" class="select" aria-label="Opsi pengurutan tugas">
+          <option value="default">Urutan awal</option>
+          <option value="status">Berdasarkan status</option>
+        </select>
+      </div>
+
+      <ul id="todo-list" class="todo-list" aria-label="Daftar tugas" aria-live="polite">
+        <!-- Tasks rendered here by todo.js -->
+      </ul>
+    </section>
+
+    <!-- ===== QUICK LINKS SECTION ===== -->
+    <section class="card section-quicklinks" id="section-quicklinks" aria-label="Tautan Cepat">
+      <h2 class="section-title">🔗 Tautan Cepat</h2>
+
+      <div class="quicklinks-input-area">
+        <div class="input-group">
+          <input
+            type="text"
+            id="input-link-title"
+            class="input"
+            placeholder="Judul tautan..."
+            maxlength="50"
+            aria-label="Judul tautan cepat"
+          />
+          <input
+            type="text"
+            id="input-link-url"
+            class="input"
+            placeholder="URL (contoh: https://google.com)"
+            maxlength="2048"
+            aria-label="URL tautan cepat"
+          />
+        </div>
+        <div class="input-group">
+          <button id="btn-add-link" class="btn btn-primary" aria-label="Tambah tautan">Tambah Tautan</button>
+        </div>
+        <div id="quicklinks-validation-msg" class="validation-msg" role="alert" aria-live="polite"></div>
+        <div id="quicklinks-limit-msg" class="info-msg hidden" role="status">
+          Batas maksimum 20 tautan telah tercapai.
+        </div>
+      </div>
+
+      <ul id="quicklinks-list" class="quicklinks-list" aria-label="Daftar tautan cepat" aria-live="polite">
+        <!-- Links rendered here by quicklinks.js -->
+      </ul>
+    </section>
+
+  </div><!-- /.dashboard -->
+
+  <!-- JavaScript modules — load order matters -->
+  <script src="js/storage.js"></script>
+  <script src="js/greeting.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/todo.js"></script>
+  <script src="js/quicklinks.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+/* ===================================================
+   themes.css — To Do List Life Dashboard
+   Dark mode overrides using .dark class on <body>
+   =================================================== */
+
+/* ----- Dark Mode ----- */
+body.dark {
+  --color-bg: #0f1117;
+  --color-surface: #1a1d27;
+  --color-surface-alt: #22263a;
+  --color-border: #2d3348;
+  --color-text-primary: #e2e8f0;
+  --color-text-secondary: #a0aec0;
+  --color-text-muted: #718096;
+  --color-accent: #63b3ed;
+  --color-accent-hover: #90cdf4;
+  --color-success: #68d391;
+  --color-success-hover: #48bb78;
+  --color-warning: #f6ad55;
+  --color-warning-hover: #ed8936;
+  --color-danger: #fc8181;
+  --color-danger-hover: #f56565;
+  --color-error-bg: #2d1515;
+  --color-error-border: #fc8181;
+  --color-error-text: #feb2b2;
+  --color-strikethrough: #4a5568;
+}
+
+/* Dark mode — timer display */
+body.dark .timer-display {
+  background-color: var(--color-surface-alt);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+/* Dark mode — todo item */
+body.dark .todo-item {
+  background-color: var(--color-surface-alt);
+  border-color: var(--color-border);
+}
+
+body.dark .todo-item:hover {
+  background-color: #2a2f45;
+}
+
+/* Dark mode — quick link item */
+body.dark .quicklink-item {
+  background-color: var(--color-surface-alt);
+  border-color: var(--color-border);
+}
+
+body.dark .quicklink-item:hover {
+  background-color: #2a2f45;
+}
+
+/* Dark mode — inputs */
+body.dark .input {
+  background-color: var(--color-surface-alt);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+body.dark .input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(99, 179, 237, 0.2);
+}
+
+body.dark .select {
+  background-color: var(--color-surface-alt);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+/* Dark mode — btn-secondary */
+body.dark .btn-secondary {
+  background-color: var(--color-surface-alt);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+body.dark .btn-secondary:hover:not(:disabled) {
+  background-color: var(--color-border);
+}
+
+/* Dark mode — checkbox */
+body.dark .todo-item-checkbox {
+  background-color: var(--color-surface-alt);
+  border-color: var(--color-border);
+}
+
+/* Dark mode — error toast */
+body.dark .error-toast {
+  background-color: var(--color-error-bg);
+  border-color: var(--color-error-border);
+  color: var(--color-error-text);
+}
+
+/* Dark mode — timer notification */
+body.dark .timer-notification {
+  background-color: rgba(104, 211, 145, 0.1);
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
